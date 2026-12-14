@@ -1,0 +1,33 @@
+# Virtual environments and local Python artifacts
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Git and editor metadata
+.git/
+.gitignore
+.vscode/
+.idea/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local caches and downloaded model artifacts
+.cache/
+model_cache/
+.hf_cache/
+hf_cache/
+
+# Documentation and tests (not required inside production runtime image)
+docs/
+tests/
+README.md
+LICENSE

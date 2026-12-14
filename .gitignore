@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ScaleAI local model caches
+model_cache/
+.hf_cache/
+hf_cache/
+
