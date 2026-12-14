@@ -1,0 +1,8 @@
+# Use PyTorch's CPU-only wheel index to avoid downloading CUDA/NVIDIA runtime libraries.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+fastapi==0.168.0
+uvicorn==0.57.0
+pydantic==2.14.4
+torch==2.15.0+cpu
+transformers==5.27.1
