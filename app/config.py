@@ -98,7 +98,8 @@ class Settings(BaseModel):
     @classmethod
     def from_env(cls) -> "Settings":
         """Construct Settings from process environment variables."""
-        cache_dir = os.getenv("MODEL_CACHE_DIR") or os.getenv("HF_HOME") or None
+        # Do not pass HF_HOME as cache_dir; Hugging Face natively resolves $HF_HOME/hub.
+        cache_dir = os.getenv("MODEL_CACHE_DIR") or None
         return cls(
             app_name=os.getenv("APP_NAME", "ScaleAI Sentiment Inference API"),
             app_version=os.getenv("APP_VERSION", "0.1.0"),
