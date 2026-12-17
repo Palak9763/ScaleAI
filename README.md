@@ -211,3 +211,13 @@ Run the full suite including the real-model smoke test:
 ## Learning Notes
 
 Detailed engineering concepts, architecture notes, and technical interview Q&A are documented in [docs/day01-notes.md](docs/day01-notes.md).
+
+Kubernetes Deployment Progress
+
+- Configured Kubernetes Deployment and ClusterIP Service.
+- Implemented startup, readiness and liveness probes.
+- Integrated Metrics Server for CPU and memory monitoring.
+- Configured HPA with 2–4 replicas and a 60% CPU utilization target.
+- Successfully verified pod self-healing and deployment rollback.
+- Load-based autoscaling verification is pending.
+- Next milestone: Prometheus and Grafana integration.
