@@ -1,0 +1,40 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: scaleai-load-test
+  namespace: scaleai
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 480
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: locust
+          image: locustio/locust:2.32.0
+          args:
+            - "-f"
+            - "/scripts/locustfile.py"
+            - "--headless"
+            - "--host"
+            - "http://scaleai:8000"
+            - "--users"
+            - "25"
+            - "--spawn-rate"
+            - "5"
+            - "--run-time"
+            - "5m"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          volumeMounts:
+            - name: locust-script
+              mountPath: /scripts
+      volumes:
+        - name: locust-script
+          configMap:
+            name: scaleai-locust-script
